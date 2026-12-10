@@ -148,3 +148,17 @@
   .post-avatar { width: 38px; height: 38px; }
   .feed-head { padding-left: 14px; padding-right: 14px; }
 }
+
+/* A LinkedIn post, drawn by LinkedIn inside the timeline. */
+.post-embed { margin-top: 12px; }
+
+.post-embed iframe {
+  width: 100%;
+  border: 1px solid rgba(231, 238, 243, 0.14);
+  border-radius: 12px;
+  background: #fff;
+  display: block;
+  color-scheme: light;
+}
+
+.post-embed .post-open { margin-top: 8px; }

@@ -29,6 +29,29 @@ function Images({ images, alt }: { images: string[]; alt: string }) {
   )
 }
 
+/** LinkedIn's own embed, so the post reads exactly as it does there. */
+function LinkedInPost({ urn, height }: { urn: string; height?: number }) {
+  return (
+    <div className="post-embed">
+      <iframe
+        src={`https://www.linkedin.com/embed/feed/update/${urn}`}
+        height={height ?? 580}
+        title="LinkedIn post"
+        allowFullScreen
+        loading="lazy"
+      />
+      <a
+        className="post-open"
+        href={`https://www.linkedin.com/feed/update/${urn}/`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        View on LinkedIn
+      </a>
+    </div>
+  )
+}
+
 function Byline({ date }: { date?: string }) {
   return (
     <p className="post-byline">
@@ -56,13 +79,14 @@ function FeedPost({ post }: { post: Post }) {
             <h2 className="post-title">
               <Link to={`/blog/${post.id}`}>{post.title}</Link>
             </h2>
-            <p className="post-excerpt">{excerpt(post.body)}</p>
+            {post.body ? <p className="post-excerpt">{excerpt(post.body)}</p> : null}
           </>
-        ) : (
+        ) : post.body ? (
           <div className="post-body">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.body}</ReactMarkdown>
           </div>
-        )}
+        ) : null}
+        {post.linkedin ? <LinkedInPost urn={post.linkedin} height={post.embedHeight} /> : null}
         <Images images={post.images} alt={post.title ?? 'Attached image'} />
         <Link className="post-open" to={`/blog/${post.id}`}>
           {post.title ? 'Read the article' : 'Open post'}
@@ -91,9 +115,12 @@ export function BlogPost() {
           <div className="post-main">
             <Byline date={post.date} />
             {post.title ? <h1 className="post-title">{post.title}</h1> : null}
-            <div className="post-body">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.body}</ReactMarkdown>
-            </div>
+            {post.body ? (
+              <div className="post-body">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.body}</ReactMarkdown>
+              </div>
+            ) : null}
+            {post.linkedin ? <LinkedInPost urn={post.linkedin} height={post.embedHeight} /> : null}
             <Images images={post.images} alt={post.title ?? 'Attached image'} />
           </div>
         </article>

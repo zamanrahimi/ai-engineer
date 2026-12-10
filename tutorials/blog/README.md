@@ -34,3 +34,27 @@ Images live in `images/` next to this file, and are listed by filename. One to
 four images lay out the way they do on X. Everything is bundled at build time,
 so adding a post means adding a file here and pushing — there is no server to
 post to.
+
+## Showing a LinkedIn post
+
+Point a post at a LinkedIn post and the feed renders LinkedIn's own embed, so it
+reads exactly as it does there:
+
+```markdown
+- linkedin: https://www.linkedin.com/posts/zamanrahimi_something-activity-7271234567890123456-AbCd
+```
+
+The address of the post is enough. The `urn:li:activity:...` on its own works
+too, as does the whole iframe snippet from LinkedIn's **…  →  Embed this post**.
+Any text you write in the file shows above the embed as your own note.
+
+An embedded post is drawn by LinkedIn in an iframe, which cannot measure itself
+from the outside, so it gets a fixed height of 580px. Set your own with
+`- height: 700` when a post is taller or shorter.
+
+Only **public** posts can be embedded — anything limited to connections, or
+posted inside a group, has no embed option on LinkedIn.
+
+There is no way to list your LinkedIn posts automatically: LinkedIn's permission
+for reading a member's own posts (`r_member_social`) is closed to new
+applications, and profiles have no feed. One file per post is the supported way.

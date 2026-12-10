@@ -29,11 +29,36 @@ export type Post = {
   date?: string
   body: string
   images: string[]
+  /** A LinkedIn post to embed, as "urn:li:activity:123...". */
+  linkedin?: string
+  /** How tall the embed is drawn. An iframe cannot size itself from outside. */
+  embedHeight?: number
 }
 
 /** An optional YYYY-MM-DD prefix, then the slug that becomes the address. */
 const FILENAME = /^(?:(\d{4}-\d{2}-\d{2})-)?(.+)\.md$/
-const SETTING = /^-\s+(title|images|date):\s*(.+)$/
+const SETTING = /^-\s+(title|images|date|linkedin|height):\s*(.+)$/
+
+const URN = /urn:li:(?:activity|share|ugcPost):\d+/i
+/** The id in a share link, e.g. .../posts/someone_a-slug-activity-7123456789-AbCd */
+const ACTIVITY_IN_LINK = /-activity-(\d+)(?:-|\b)/i
+
+/**
+ * Accepts whatever LinkedIn hands you: the post's address, the urn on its own,
+ * or the whole iframe snippet from "Embed this post".
+ */
+export function linkedinUrn(value: string): string | undefined {
+  let text = value.trim()
+  try {
+    text = decodeURIComponent(text)
+  } catch {
+    /* a stray % is not worth failing over */
+  }
+  const direct = URN.exec(text)
+  if (direct) return direct[0].replace(/^urn:li:/i, 'urn:li:')
+  const link = ACTIVITY_IN_LINK.exec(text)
+  return link ? `urn:li:activity:${link[1]}` : undefined
+}
 
 function parse(body: string) {
   const lines = body.split(/\r?\n/)
@@ -67,6 +92,8 @@ export const posts: Post[] = Object.entries(sources)
         .split(',')
         .map((item) => images[item.trim()])
         .filter(Boolean),
+      linkedin: settings.linkedin ? linkedinUrn(settings.linkedin) : undefined,
+      embedHeight: settings.height ? Number(settings.height) : undefined,
     }
   })
   .filter((post): post is Post => Boolean(post))
