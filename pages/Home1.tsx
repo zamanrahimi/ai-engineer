@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import ReactMarkdown from 'react-markdown'
 import { Link, Navigate, NavLink, useParams } from 'react-router-dom'
 import remarkGfm from 'remark-gfm'
-import { findStage, findTopic, slug, stages, subtopics, type Stage, type Topic } from './content'
+import './home1.css'
+import { findStage, findTopic, slug, stages, subtopics, type Stage, type Topic } from '../frontend/src/content'
 
 function headingText(node: ReactNode): string {
   if (typeof node === 'string' || typeof node === 'number') return String(node)

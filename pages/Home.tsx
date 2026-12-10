@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { finalGoal, firstLesson, stages, writtenCount, type Stage } from './content'
+import { finalGoal, firstLesson, stages, writtenCount, type Stage } from '../frontend/src/content'
 import './home.css'
 
 const firstLessonPath = `/home-1/${firstLesson.stage.id}/${firstLesson.topic.id}`
