@@ -29,13 +29,17 @@ function Images({ images, alt }: { images: string[]; alt: string }) {
   )
 }
 
-function Byline({ date }: { date: string }) {
+function Byline({ date }: { date?: string }) {
   return (
     <p className="post-byline">
       <strong>{NAME}</strong>
       <span>{HANDLE}</span>
-      <span aria-hidden="true">·</span>
-      <time dateTime={date}>{readableDate(date)}</time>
+      {date ? (
+        <>
+          <span aria-hidden="true">·</span>
+          <time dateTime={date}>{readableDate(date)}</time>
+        </>
+      ) : null}
     </p>
   )
 }

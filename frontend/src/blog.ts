@@ -25,13 +25,15 @@ export type Post = {
   id: string
   /** Set on an article. A post without one is shown in full in the feed. */
   title?: string
-  date: string
+  /** From the filename, or a "- date:" setting. Undated posts sort to the top. */
+  date?: string
   body: string
   images: string[]
 }
 
-const FILENAME = /(\d{4}-\d{2}-\d{2})-(.+)\.md$/
-const SETTING = /^-\s+(title|images):\s*(.+)$/
+/** An optional YYYY-MM-DD prefix, then the slug that becomes the address. */
+const FILENAME = /^(?:(\d{4}-\d{2}-\d{2})-)?(.+)\.md$/
+const SETTING = /^-\s+(title|images|date):\s*(.+)$/
 
 function parse(body: string) {
   const lines = body.split(/\r?\n/)
@@ -51,12 +53,14 @@ function parse(body: string) {
 
 export const posts: Post[] = Object.entries(sources)
   .map(([path, source]): Post | undefined => {
-    const name = FILENAME.exec(path.slice(path.lastIndexOf('/') + 1))
+    const file = path.slice(path.lastIndexOf('/') + 1)
+    if (file.toLowerCase() === 'readme.md') return undefined
+    const name = FILENAME.exec(file)
     if (!name) return undefined
     const { settings, body } = parse(source)
     return {
       id: name[2],
-      date: name[1],
+      date: name[1] ?? settings.date,
       title: settings.title,
       body,
       images: (settings.images ?? '')
@@ -66,7 +70,11 @@ export const posts: Post[] = Object.entries(sources)
     }
   })
   .filter((post): post is Post => Boolean(post))
-  .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id < b.id ? 1 : -1))
+  .sort((a, b) => {
+    if (!a.date || !b.date) return a.date ? 1 : b.date ? -1 : a.id < b.id ? -1 : 1
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1
+    return a.id < b.id ? 1 : -1
+  })
 
 export function findPost(postId?: string): Post | undefined {
   return posts.find((post) => post.id === postId)
@@ -74,7 +82,8 @@ export function findPost(postId?: string): Post | undefined {
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-export function readableDate(date: string): string {
+export function readableDate(date?: string): string {
+  if (!date) return ''
   const [year, month, day] = date.split('-')
   const name = MONTHS[Number(month) - 1]
   return name ? `${name} ${Number(day)}, ${year}` : date

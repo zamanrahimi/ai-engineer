@@ -1,9 +1,13 @@
 # The blog
 
-One file per post, named `YYYY-MM-DD-some-slug.md`. The date orders the feed and
-the slug becomes the address, so `2026-12-10-starting-this-blog.md` is served at
-`/#/blog/starting-this-blog`. This README is ignored, and so is any file that
-does not start with a date.
+One markdown file per post. The filename becomes the address, so `test.md` is
+served at `/#/blog/test`. This README is the only file that is skipped.
+
+Starting the name with a date — `2026-12-10-starting-this-blog.md` — sets the
+post's date and orders the feed; the address drops the prefix, so that one is at
+`/#/blog/starting-this-blog`. A post with no date shows without one, above the
+dated posts. You can also set the date with `- date: 2026-12-10` instead of
+renaming the file.
 
 A short post is just text:
 
