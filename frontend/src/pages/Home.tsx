@@ -1,9 +1,14 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { finalGoal, firstLesson, stages, writtenCount, type Stage } from '../content'
+import { finalGoal, firstLesson, hero, stages, writtenCount, type Stage } from '../content'
 import './home.css'
 
 const firstLessonPath = `/home-1/${firstLesson.stage.id}/${firstLesson.topic.id}`
+
+/** Renders the heading from home.md, with *starred* words in the accent colour. */
+function heading(title: string) {
+  return title.split('*').map((part, index) => (index % 2 ? <span key={index}>{part}</span> : part))
+}
 
 function accentStyle(stage: Stage): CSSProperties {
   return { '--accent': stage.accent } as CSSProperties
@@ -50,14 +55,9 @@ export default function Home() {
       </header>
 
       <section className="hero">
-        <p className="eyebrow">A personal learning website</p>
-        <h1>
-          Complete <span>AI Engineer</span> Roadmap
-        </h1>
-        <p className="lede">
-          The whole path in one place, from writing Python to shipping an AI product. Open a stage to see its
-          topics, and read the lessons that are written so far.
-        </p>
+        <p className="eyebrow">{hero.eyebrow}</p>
+        <h1>{heading(hero.title)}</h1>
+        <p className="lede">{hero.lede}</p>
         <div className="hero-actions">
           <Link className="start" to={firstLessonPath}>Start with {firstLesson.topic.title}</Link>
           <a className="ghost" href="#roadmap">Browse the roadmap</a>
