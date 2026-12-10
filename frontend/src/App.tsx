@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes, useParams } from 'react-router-dom'
-import Home from '../../pages/Home'
-import Home1 from '../../pages/Home1'
+import Home from './pages/Home'
+import Home1 from './pages/Home1'
 
 /** Keeps links to the old /:stage/:topic URLs working. */
 function LegacyLesson() {
