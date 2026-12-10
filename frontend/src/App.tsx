@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import ReactMarkdown from 'react-markdown'
-import { Navigate, NavLink, Route, Routes, useParams } from 'react-router-dom'
+import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom'
 import remarkGfm from 'remark-gfm'
 import { categories, findTopic, slug, subtopics } from './content'
+import Home from './Home'
 
 function headingText(node: ReactNode): string {
   if (typeof node === 'string' || typeof node === 'number') return String(node)
@@ -40,7 +41,10 @@ function Article() {
         <button className="menu-button" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
           Menu
         </button>
-        <div className="brand">AI Engineer</div>
+        <Link className="brand" to="/">
+          <img className="brand-avatar" src="https://github.com/zamanrahimi.png?size=128" alt="Sam ZRahimi" />
+          Sam ZRahimi
+        </Link>
       </header>
       <div className="body">
         <aside className={menuOpen ? 'sidebar open' : 'sidebar'}>
@@ -92,13 +96,11 @@ function Article() {
 }
 
 export default function App() {
-  const first = categories[0]
-  const start = `/${first.id}/${first.topics[0].id}`
   return (
     <Routes>
-      <Route path="/" element={<Navigate to={start} replace />} />
+      <Route path="/" element={<Home />} />
       <Route path="/:categoryId/:topicId" element={<Article />} />
-      <Route path="*" element={<Navigate to={start} replace />} />
+      <Route path="*" element={<Home />} />
     </Routes>
   )
 }
