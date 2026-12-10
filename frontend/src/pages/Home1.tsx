@@ -100,6 +100,7 @@ export default function Home1() {
           <img className="brand-avatar" src="https://github.com/zamanrahimi.png?size=128" alt="Sam ZRahimi" />
           Sam ZRahimi
         </Link>
+        <Link className="back-link" to="/blog">Blog</Link>
         <Link className="back-link" to="/">All stages</Link>
       </header>
       <div className="body">

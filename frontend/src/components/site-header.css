@@ -1,0 +1,68 @@
+/* The header shared by the dark pages, plus the two button styles they share. */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 7vw;
+  background: rgba(8, 21, 29, 0.92);
+  border-bottom: 1px solid rgba(231, 238, 243, 0.12);
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e7eef3;
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.mark-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #22d3ee;
+}
+
+.top nav { display: flex; align-items: center; gap: 22px; }
+.top nav a { text-decoration: none; font-size: 15px; color: #b6c7d1; }
+.top nav a:hover { color: #e7eef3; }
+.top nav a.here { color: #22d3ee; }
+
+.start {
+  display: inline-block;
+  background: #22d3ee;
+  color: #06202b !important;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-weight: 700;
+}
+
+.start:hover { background: #67e8f9; }
+
+.ghost {
+  display: inline-block;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-weight: 700;
+  border: 1px solid rgba(231, 238, 243, 0.35);
+}
+
+.ghost:hover { border-color: #22d3ee; }
+
+@media (max-width: 800px) {
+  .top { padding-left: 20px; padding-right: 20px; }
+  .top nav { gap: 14px; }
+  .top nav a:not(.start) { display: none; }
+  .top nav a.keep { display: inline-block; }
+}

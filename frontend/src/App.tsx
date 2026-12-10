@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes, useParams } from 'react-router-dom'
+import Blog, { BlogPost } from './pages/Blog'
 import Home from './pages/Home'
 import Home1 from './pages/Home1'
 
@@ -13,6 +14,8 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/home" element={<Home />} />
+      <Route path="/blog" element={<Blog />} />
+      <Route path="/blog/:postId" element={<BlogPost />} />
       <Route path="/home-1/:stageId" element={<Home1 />} />
       <Route path="/home-1/:stageId/:topicId" element={<Home1 />} />
       <Route path="/:stageId/:topicId" element={<LegacyLesson />} />

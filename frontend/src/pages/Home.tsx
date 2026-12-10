@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
+import SiteHeader from '../components/SiteHeader'
 import { finalGoal, firstLesson, hero, stages, writtenCount, type Stage } from '../content'
 import './home.css'
 
@@ -42,17 +43,12 @@ function StageCard({ stage, index }: { stage: Stage; index: number }) {
 export default function Home() {
   return (
     <div className="home">
-      <header className="top">
-        <Link className="mark" to="/">
-          <img className="mark-badge" src="https://github.com/zamanrahimi.png?size=128" alt="Sam ZRahimi" />
-          Sam ZRahimi
-        </Link>
-        <nav>
-          <a href="#roadmap">Roadmap</a>
-          <a href="#goal">Final goal</a>
-          <Link className="start" to={firstLessonPath}>Start learning</Link>
-        </nav>
-      </header>
+      <SiteHeader>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#goal">Final goal</a>
+        <Link to="/blog">Blog</Link>
+        <Link className="start" to={firstLessonPath}>Start learning</Link>
+      </SiteHeader>
 
       <section className="hero">
         <p className="eyebrow">{hero.eyebrow}</p>
@@ -84,7 +80,7 @@ export default function Home() {
       </section>
 
       <footer className="site-footer">
-        <p>A personal learning website, written while working through the roadmap.</p>
+        <p>A personal learning website, written while working through the roadmap. <Link to="/blog">Read the blog</Link>.</p>
         <nav aria-label="Roadmap stages">
           <h2>Stages</h2>
           <ul>
